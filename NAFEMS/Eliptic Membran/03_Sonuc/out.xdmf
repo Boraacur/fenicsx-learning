@@ -1,0 +1,536 @@
+<?xml version="1.0"?>
+<!DOCTYPE Xdmf SYSTEM "Xdmf.dtd" []>
+<Xdmf Version="3.0" xmlns:xi="https://www.w3.org/2001/XInclude">
+  <Domain>
+    <Grid Name="Grid" GridType="Uniform">
+      <Topology TopologyType="Quadrilateral" NumberOfElements="126" NodesPerElement="4">
+        <DataItem Dimensions="126 4" NumberType="Int" Format="HDF">out.h5:/Mesh/Grid/topology</DataItem>
+      </Topology>
+      <Geometry GeometryType="XYZ">
+        <DataItem Dimensions="152 3" Format="HDF">out.h5:/Mesh/Grid/geometry</DataItem>
+      </Geometry>
+    </Grid>
+    <Grid Name="U" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="U" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="U" AttributeType="Vector" Center="Node">
+          <DataItem Dimensions="152 3" Format="HDF">out.h5:/Function/U/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="R" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="R" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="R" AttributeType="Vector" Center="Node">
+          <DataItem Dimensions="152 3" Format="HDF">out.h5:/Function/R/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="U_mag" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="U_mag" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="U_mag" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/U_mag/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="Ux" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="Ux" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="Ux" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/Ux/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="Uy" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="Uy" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="Uy" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/Uy/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="Uz" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="Uz" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="Uz" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/Uz/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="Rx" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="Rx" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="Rx" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/Rx/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="Ry" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="Ry" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="Ry" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/Ry/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="Rz" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="Rz" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="Rz" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/Rz/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SPC_pts" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SPC_pts" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SPC_pts" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/SPC_pts/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SPC_dofs_code" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SPC_dofs_code" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SPC_dofs_code" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/SPC_dofs_code/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="Force_vec_nodal" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="Force_vec_nodal" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="Force_vec_nodal" AttributeType="Vector" Center="Node">
+          <DataItem Dimensions="152 3" Format="HDF">out.h5:/Function/Force_vec_nodal/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="Traction_cell" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="Traction_cell" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="Traction_cell" AttributeType="Vector" Center="Cell">
+          <DataItem Dimensions="126 3" Format="HDF">out.h5:/Function/Traction_cell/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="Pressure_Mag" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="Pressure_Mag" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="Pressure_Mag" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="126 1" Format="HDF">out.h5:/Function/Pressure_Mag/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="VM_MID" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="VM_MID" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="VM_MID" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="126 1" Format="HDF">out.h5:/Function/VM_MID/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SXX_MID" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SXX_MID" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SXX_MID" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="126 1" Format="HDF">out.h5:/Function/SXX_MID/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SYY_MID" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SYY_MID" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SYY_MID" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="126 1" Format="HDF">out.h5:/Function/SYY_MID/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SZZ_MID" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SZZ_MID" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SZZ_MID" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="126 1" Format="HDF">out.h5:/Function/SZZ_MID/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SXY_MID" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SXY_MID" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SXY_MID" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="126 1" Format="HDF">out.h5:/Function/SXY_MID/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SYZ_MID" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SYZ_MID" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SYZ_MID" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="126 1" Format="HDF">out.h5:/Function/SYZ_MID/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SZX_MID" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SZX_MID" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SZX_MID" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="126 1" Format="HDF">out.h5:/Function/SZX_MID/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="VM_Z1" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="VM_Z1" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="VM_Z1" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="126 1" Format="HDF">out.h5:/Function/VM_Z1/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SXX_Z1" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SXX_Z1" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SXX_Z1" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="126 1" Format="HDF">out.h5:/Function/SXX_Z1/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SYY_Z1" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SYY_Z1" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SYY_Z1" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="126 1" Format="HDF">out.h5:/Function/SYY_Z1/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SZZ_Z1" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SZZ_Z1" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SZZ_Z1" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="126 1" Format="HDF">out.h5:/Function/SZZ_Z1/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SXY_Z1" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SXY_Z1" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SXY_Z1" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="126 1" Format="HDF">out.h5:/Function/SXY_Z1/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SYZ_Z1" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SYZ_Z1" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SYZ_Z1" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="126 1" Format="HDF">out.h5:/Function/SYZ_Z1/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SZX_Z1" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SZX_Z1" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SZX_Z1" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="126 1" Format="HDF">out.h5:/Function/SZX_Z1/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="VM_Z2" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="VM_Z2" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="VM_Z2" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="126 1" Format="HDF">out.h5:/Function/VM_Z2/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SXX_Z2" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SXX_Z2" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SXX_Z2" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="126 1" Format="HDF">out.h5:/Function/SXX_Z2/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SYY_Z2" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SYY_Z2" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SYY_Z2" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="126 1" Format="HDF">out.h5:/Function/SYY_Z2/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SZZ_Z2" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SZZ_Z2" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SZZ_Z2" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="126 1" Format="HDF">out.h5:/Function/SZZ_Z2/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SXY_Z2" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SXY_Z2" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SXY_Z2" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="126 1" Format="HDF">out.h5:/Function/SXY_Z2/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SYZ_Z2" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SYZ_Z2" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SYZ_Z2" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="126 1" Format="HDF">out.h5:/Function/SYZ_Z2/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SZX_Z2" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SZX_Z2" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SZX_Z2" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="126 1" Format="HDF">out.h5:/Function/SZX_Z2/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="VM_MAX" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="VM_MAX" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="VM_MAX" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="126 1" Format="HDF">out.h5:/Function/VM_MAX/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="VM_MID_GP" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="VM_MID_GP" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="VM_MID_GP" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/VM_MID_GP/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SXX_MID_GP" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SXX_MID_GP" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SXX_MID_GP" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/SXX_MID_GP/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SYY_MID_GP" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SYY_MID_GP" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SYY_MID_GP" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/SYY_MID_GP/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SZZ_MID_GP" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SZZ_MID_GP" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SZZ_MID_GP" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/SZZ_MID_GP/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SXY_MID_GP" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SXY_MID_GP" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SXY_MID_GP" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/SXY_MID_GP/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SYZ_MID_GP" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SYZ_MID_GP" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SYZ_MID_GP" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/SYZ_MID_GP/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SZX_MID_GP" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SZX_MID_GP" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SZX_MID_GP" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/SZX_MID_GP/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="VM_Z1_GP" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="VM_Z1_GP" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="VM_Z1_GP" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/VM_Z1_GP/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SXX_Z1_GP" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SXX_Z1_GP" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SXX_Z1_GP" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/SXX_Z1_GP/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SYY_Z1_GP" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SYY_Z1_GP" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SYY_Z1_GP" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/SYY_Z1_GP/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SZZ_Z1_GP" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SZZ_Z1_GP" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SZZ_Z1_GP" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/SZZ_Z1_GP/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SXY_Z1_GP" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SXY_Z1_GP" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SXY_Z1_GP" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/SXY_Z1_GP/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SYZ_Z1_GP" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SYZ_Z1_GP" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SYZ_Z1_GP" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/SYZ_Z1_GP/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SZX_Z1_GP" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SZX_Z1_GP" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SZX_Z1_GP" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/SZX_Z1_GP/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="VM_Z2_GP" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="VM_Z2_GP" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="VM_Z2_GP" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/VM_Z2_GP/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SXX_Z2_GP" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SXX_Z2_GP" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SXX_Z2_GP" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/SXX_Z2_GP/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SYY_Z2_GP" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SYY_Z2_GP" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SYY_Z2_GP" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/SYY_Z2_GP/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SZZ_Z2_GP" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SZZ_Z2_GP" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SZZ_Z2_GP" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/SZZ_Z2_GP/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SXY_Z2_GP" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SXY_Z2_GP" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SXY_Z2_GP" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/SXY_Z2_GP/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SYZ_Z2_GP" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SYZ_Z2_GP" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SYZ_Z2_GP" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/SYZ_Z2_GP/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SZX_Z2_GP" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SZX_Z2_GP" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SZX_Z2_GP" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/SZX_Z2_GP/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="VM_MAX_GP" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="VM_MAX_GP" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="VM_MAX_GP" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="152 1" Format="HDF">out.h5:/Function/VM_MAX_GP/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+  </Domain>
+</Xdmf>

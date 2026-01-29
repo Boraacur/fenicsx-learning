@@ -1,0 +1,113 @@
+<?xml version="1.0"?>
+<!DOCTYPE Xdmf SYSTEM "Xdmf.dtd" []>
+<Xdmf Version="3.0" xmlns:xi="https://www.w3.org/2001/XInclude">
+  <Domain>
+    <Grid Name="Grid" GridType="Uniform">
+      <Topology TopologyType="Quadrilateral" NumberOfElements="81" NodesPerElement="4">
+        <DataItem Dimensions="81 4" NumberType="Int" Format="HDF">plates_results.h5:/Mesh/Grid/topology</DataItem>
+      </Topology>
+      <Geometry GeometryType="XY">
+        <DataItem Dimensions="100 2" Format="HDF">plates_results.h5:/Mesh/Grid/geometry</DataItem>
+      </Geometry>
+    </Grid>
+    <Grid Name="clamped_facets" GridType="Uniform">
+      <xi:include xpointer="xpointer(/Xdmf/Domain/Grid/Geometry)" />
+      <Topology TopologyType="PolyLine" NumberOfElements="36" NodesPerElement="2">
+        <DataItem Dimensions="36 2" NumberType="Int" Format="HDF">plates_results.h5:/MeshTags/clamped_facets/topology</DataItem>
+      </Topology>
+      <Attribute Name="clamped_facets" AttributeType="Scalar" Center="Cell">
+        <DataItem Dimensions="36 1" Format="HDF">plates_results.h5:/MeshTags/clamped_facets/Values</DataItem>
+      </Attribute>
+    </Grid>
+    <Grid Name="U" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="U" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="U" AttributeType="Vector" Center="Node">
+          <DataItem Dimensions="100 3" Format="HDF">plates_results.h5:/Function/U/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="U_mag" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="U_mag" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="U_mag" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="100 1" Format="HDF">plates_results.h5:/Function/U_mag/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="Uz" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="Uz" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="Uz" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="100 1" Format="HDF">plates_results.h5:/Function/Uz/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SPC_pts" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SPC_pts" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SPC_pts" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="100 1" Format="HDF">plates_results.h5:/Function/SPC_pts/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="SPC_dofs_code" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="SPC_dofs_code" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="SPC_dofs_code" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="100 1" Format="HDF">plates_results.h5:/Function/SPC_dofs_code/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="LOAD_mark" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="LOAD_mark" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="LOAD_mark" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="100 1" Format="HDF">plates_results.h5:/Function/LOAD_mark/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="qz" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="qz" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="qz" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="100 1" Format="HDF">plates_results.h5:/Function/qz/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="LoadVec" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="LoadVec" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="LoadVec" AttributeType="Vector" Center="Node">
+          <DataItem Dimensions="100 3" Format="HDF">plates_results.h5:/Function/LoadVec/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="q_cell" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="q_cell" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="q_cell" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="81 1" Format="HDF">plates_results.h5:/Function/q_cell/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="LoadVec_cell" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="LoadVec_cell" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="LoadVec_cell" AttributeType="Vector" Center="Cell">
+          <DataItem Dimensions="81 3" Format="HDF">plates_results.h5:/Function/LoadVec_cell/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+  </Domain>
+</Xdmf>

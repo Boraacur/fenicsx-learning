@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<!DOCTYPE Xdmf SYSTEM "Xdmf.dtd" []>
+<Xdmf Version="3.0" xmlns:xi="https://www.w3.org/2001/XInclude">
+  <Domain>
+    <Grid Name="Grid" GridType="Uniform">
+      <Topology TopologyType="Triangle" NumberOfElements="244" NodesPerElement="3">
+        <DataItem Dimensions="244 3" NumberType="Int" Format="HDF">plates_results.h5:/Mesh/Grid/topology</DataItem>
+      </Topology>
+      <Geometry GeometryType="XY">
+        <DataItem Dimensions="143 2" Format="HDF">plates_results.h5:/Mesh/Grid/geometry</DataItem>
+      </Geometry>
+    </Grid>
+    <Grid Name="U" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="U" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="U" AttributeType="Vector" Center="Node">
+          <DataItem Dimensions="143 3" Format="HDF">plates_results.h5:/Function/U/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="Ux" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="Ux" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="Ux" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="143 1" Format="HDF">plates_results.h5:/Function/Ux/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="Uy" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="Uy" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="Uy" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="143 1" Format="HDF">plates_results.h5:/Function/Uy/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="Uz" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="Uz" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="Uz" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="143 1" Format="HDF">plates_results.h5:/Function/Uz/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="U_mag" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="U_mag" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="U_mag" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="143 1" Format="HDF">plates_results.h5:/Function/U_mag/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+  </Domain>
+</Xdmf>

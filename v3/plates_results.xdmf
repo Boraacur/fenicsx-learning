@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<!DOCTYPE Xdmf SYSTEM "Xdmf.dtd" []>
+<Xdmf Version="3.0" xmlns:xi="https://www.w3.org/2001/XInclude">
+  <Domain>
+    <Grid Name="Grid" GridType="Uniform">
+      <Topology TopologyType="Triangle" NumberOfElements="244" NodesPerElement="3">
+        <DataItem Dimensions="244 3" NumberType="Int" Format="HDF">plates_results.h5:/Mesh/Grid/topology</DataItem>
+      </Topology>
+      <Geometry GeometryType="XY">
+        <DataItem Dimensions="143 2" Format="HDF">plates_results.h5:/Mesh/Grid/geometry</DataItem>
+      </Geometry>
+    </Grid>
+    <Grid Name="Deflection" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="Deflection" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="Deflection" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="143 1" Format="HDF">plates_results.h5:/Function/Deflection/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="U" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="U" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="U" AttributeType="Vector" Center="Node">
+          <DataItem Dimensions="143 3" Format="HDF">plates_results.h5:/Function/U/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="BC_clamped" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="BC_clamped" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="BC_clamped" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="143 1" Format="HDF">plates_results.h5:/Function/BC_clamped/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="PressureMag" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="PressureMag" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="PressureMag" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="244 1" Format="HDF">plates_results.h5:/Function/PressureMag/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="PressureVec" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="PressureVec" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="PressureVec" AttributeType="Vector" Center="Cell">
+          <DataItem Dimensions="244 3" Format="HDF">plates_results.h5:/Function/PressureVec/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="Force_mask" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="Force_mask" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="Force_mask" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="143 1" Format="HDF">plates_results.h5:/Function/Force_mask/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="ForceVec" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="ForceVec" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="ForceVec" AttributeType="Vector" Center="Node">
+          <DataItem Dimensions="143 3" Format="HDF">plates_results.h5:/Function/ForceVec/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+  </Domain>
+</Xdmf>
